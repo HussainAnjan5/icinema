@@ -6,12 +6,12 @@
   "type": "module",
   "scripts": {
     "setup": "npm install && npm run setup-frontend",
-    "dev": "concurrently \"npm run server\" \"npm run frontend\"",
-    "start": "node server.js",
+    "dev": "node init && concurrently \"npm run server\" \"npm run frontend\"",
+    "start": "node init && node server.js",
     "server": "nodemon server.js",
     "frontend": "cd ./frontend && npm start",
     "setup-frontend": "cd frontend && npm install",
-    "build-frontend": "npm run setup-frontend && cd frontend && npm run build",
+    "build-frontend": "node init && npm run setup-frontend && cd frontend && npm run build",
     "heroku-postbuild": "NPM_CONFIG_PRODUCTION=false npm run build-frontend"
   },
   "author": "Orif Milod",
